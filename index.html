@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariana Monteiro Alves · Studio de Unhas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97E;
+    --gold-pale: #F5E9C8;
+    --gold-shimmer: #FFF8E7;
+    --dark: #1A1610;
+    --dark-mid: #2E2618;
+    --warm-white: #FAF7F2;
+    --text-muted: #8A7B65;
+    --text-body: #3D3328;
+    --rose: #C9847A;
+    --cream: #F0E8D8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* ── SHIMMER UTILITY ── */
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .gold-text {
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 40%, #FFF0A0 60%, var(--gold) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+
+  /* ── HEADER / NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(26, 22, 16, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.18);
+  }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--gold-light);
+  }
+
+  .nav-brand span { font-style: italic; }
+
+  .nav-cta {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    padding: 10px 18px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .nav-cta:hover {
+    background: linear-gradient(135deg, #FFF0A0, var(--gold-light));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 28px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 20%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(201,168,76,0.07) 0%, transparent 60%);
+  }
+
+  .hero-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0.85;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 9vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.18;
+    color: var(--warm-white);
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    display: block;
+    font-size: 1.15em;
+    background: linear-gradient(90deg, var(--gold) 0%, #FFF0A0 50%, var(--gold) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 5s linear infinite;
+  }
+
+  .hero-name {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 22px 0 14px;
+    opacity: 0.9;
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(250,247,242,0.6);
+    letter-spacing: 0.05em;
+    margin-bottom: 44px;
+    max-width: 320px;
+    line-height: 1.7;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-light) 100%);
+    background-size: 200% auto;
+    padding: 16px 36px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    animation: shimmer 4s linear infinite;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.45);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.45;
+  }
+
+  .hero-scroll span {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section {
+    padding: 72px 24px;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 14px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-bottom: 40px;
+  }
+
+  /* ── MODELOS ── */
+  #modelos {
+    background: var(--dark);
+    color: var(--warm-white);
+  }
+
+  #modelos .section-title { color: var(--warm-white); }
+
+  .modelos-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 0;
+  }
+
+  .modelo-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.15);
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .modelo-card:hover {
+    border-color: rgba(201,168,76,0.45);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .modelo-card img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    background: #2E2618;
+    min-height: 200px;
+  }
+
+  .modelo-info {
+    padding: 22px 20px 24px;
+  }
+
+  .modelo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .modelo-desc {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: rgba(250,247,242,0.6);
+    line-height: 1.75;
+  }
+
+  .modelo-tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--gold);
+    padding: 5px 12px;
+  }
+
+  /* ── SERVIÇOS ── */
+  #servicos {
+    background: var(--cream);
+  }
+
+  .servicos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .servico-item {
+    background: var(--warm-white);
+    border-left: 3px solid var(--gold);
+    padding: 20px 20px 20px 22px;
+    transition: all 0.3s ease;
+  }
+
+  .servico-item:hover {
+    box-shadow: 4px 0 24px rgba(201,168,76,0.12);
+    transform: translateX(3px);
+  }
+
+  .servico-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .servico-prices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .preco-badge {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .preco-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .preco-valor {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  /* ── REGRAS ── */
+  #regras {
+    background: var(--dark);
+    color: var(--warm-white);
+  }
+
+  #regras .section-title { color: var(--warm-white); }
+
+  .regras-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .regra-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 20px;
+  }
+
+  .regra-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .regra-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+
+  .regra-text {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: rgba(250,247,242,0.65);
+    line-height: 1.7;
+  }
+
+  /* ── CUIDADOS ── */
+  #cuidados {
+    background: var(--warm-white);
+  }
+
+  .cuidados-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cuidados-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 0.88rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+
+  .check-icon {
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 0.6rem;
+    color: var(--dark);
+    font-weight: 700;
+  }
+
+  /* ── LOCAL E PAGAMENTO ── */
+  #local {
+    background: var(--cream);
+  }
+
+  .local-grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  .info-block {
+    background: var(--warm-white);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 24px;
+  }
+
+  .info-block-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .info-block-title .icon { font-size: 1.1rem; }
+
+  .info-block p, .info-block address {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--text-body);
+    font-style: normal;
+  }
+
+  .pix-cnpj {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* ── AGENDAMENTO ── */
+  #agendamento {
+    background: var(--dark);
+    color: var(--warm-white);
+  }
+
+  #agendamento .section-title { color: var(--warm-white); }
+
+  .steps-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 40px;
+  }
+
+  .step-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .step-dot.active {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  .step-dot.done {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .step-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(201,168,76,0.2);
+  }
+
+  .step-line.done { background: var(--gold); }
+
+  .step-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  .steps-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    margin-top: -28px;
+  }
+
+  .step-label-item {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+    width: 60px;
+  }
+
+  .step-label-item.active { color: var(--gold); }
+
+  .form-step { display: none; }
+  .form-step.active { display: block; }
+
+  .modelo-select-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .modelo-select-card {
+    cursor: pointer;
+    border: 1.5px solid rgba(201,168,76,0.15);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .modelo-select-card:hover {
+    border-color: rgba(201,168,76,0.4);
+  }
+
+  .modelo-select-card.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold), 0 4px 20px rgba(201,168,76,0.25);
+  }
+
+  .modelo-select-card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    background: var(--gold);
+    color: var(--dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    z-index: 2;
+  }
+
+  .modelo-select-card img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    background: #2E2618;
+    min-height: 120px;
+  }
+
+  .modelo-select-label {
+    padding: 10px 10px 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    text-align: center;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .form-input, .form-select {
+    width: 100%;
+    padding: 13px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--warm-white);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+
+  .form-input::placeholder { color: rgba(250,247,242,0.3); }
+
+  .form-input:focus, .form-select:focus {
+    border-color: var(--gold);
+  }
+
+  .form-select option {
+    background: var(--dark-mid);
+    color: var(--warm-white);
+  }
+
+  .calendar-wrapper {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .cal-month {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--gold-light);
+  }
+
+  .cal-nav {
+    background: none;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .cal-nav:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-bottom: 8px;
+  }
+
+  .cal-weekday {
+    text-align: center;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 6px 0;
+  }
+
+  .cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    color: rgba(250,247,242,0.75);
+    min-height: 36px;
+  }
+
+  .cal-day:hover:not(.disabled):not(.empty) {
+    border-color: rgba(201,168,76,0.4);
+    color: var(--gold-light);
+  }
+
+  .cal-day.selected {
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 600;
+  }
+
+  .cal-day.today {
+    border-color: rgba(201,168,76,0.5);
+    color: var(--gold-light);
+  }
+
+  .cal-day.disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+  }
+
+  .cal-day.empty { cursor: default; }
+
+  .time-section {
+    margin-top: 20px;
+  }
+
+  .time-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .time-slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .time-slot {
+    padding: 10px 6px;
+    border: 1px solid rgba(201,168,76,0.15);
+    text-align: center;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: rgba(250,247,242,0.75);
+    position: relative;
+  }
+
+  .time-slot:hover:not(.booked) {
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  .time-slot.selected {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+    font-weight: 600;
+  }
+
+  .time-slot.booked {
+    opacity: 0.3;
+    cursor: not-allowed;
+    text-decoration: line-through;
+    font-size: 0.72rem;
+  }
+
+  .time-slot.booked::after {
+    content: 'Esgotado';
+    display: block;
+    font-size: 0.5rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 2px;
+    opacity: 0.7;
+  }
+
+  .step-btns {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .btn-back {
+    flex: 1;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-back:hover { border-color: var(--gold); background: rgba(201,168,76,0.07); }
+
+  .btn-next {
+    flex: 2;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    border: none;
+    color: var(--dark);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-next:hover {
+    box-shadow: 0 6px 24px rgba(201,168,76,0.4);
+    transform: translateY(-1px);
+  }
+
+  .confirm-box {
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  .confirm-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+
+  .confirm-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    gap: 12px;
+  }
+
+  .confirm-row:last-child { border-bottom: none; }
+
+  .confirm-row span:first-child {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .confirm-row span:last-child {
+    color: var(--warm-white);
+    text-align: right;
+  }
+
+  .sinal-note {
+    background: rgba(201,168,76,0.12);
+    border-left: 3px solid var(--gold);
+    padding: 14px 16px;
+    font-size: 0.8rem;
+    color: rgba(250,247,242,0.75);
+    line-height: 1.6;
+    margin-top: 16px;
+  }
+
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 24px 0;
+  }
+
+  .success-icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 1.8rem;
+  }
+
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--warm-white);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .success-sub {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(250,247,242,0.6);
+    line-height: 1.7;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0E0C09;
+    padding: 52px 24px 36px;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .footer-brand em { font-style: italic; }
+
+  .footer-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  .instagram-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    padding: 16px 32px;
+    border: 1px solid rgba(201,168,76,0.35);
+    color: var(--warm-white);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    background: rgba(201,168,76,0.05);
+  }
+
+  .instagram-btn:hover {
+    background: rgba(201,168,76,0.12);
+    border-color: var(--gold);
+    box-shadow: 0 0 32px rgba(201,168,76,0.15);
+    transform: translateY(-2px);
+  }
+
+  .instagram-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--gold);
+  }
+
+  .footer-copy {
+    margin-top: 36px;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.18);
+    letter-spacing: 0.1em;
+  }
+
+  .gold-line {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 36px;
+  }
+
+  .gold-line::before, .gold-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.4));
+  }
+
+  .gold-line::after {
+    background: linear-gradient(to left, transparent, rgba(201,168,76,0.4));
+  }
+
+  .gold-line-symbol {
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+  }
+
+  @media (max-width: 380px) {
+    .modelo-select-grid { grid-template-columns: 1fr 1fr; }
+    .time-slots { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (min-width: 480px) {
+    .modelos-grid { grid-template-columns: repeat(3, 1fr); }
+    .local-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand"><span>Mariana</span> Monteiro Alves</div>
+  <a href="#agendamento" class="nav-cta">Agendar</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-ornament">✦ Studio de Design de Unhas ✦</p>
+  <h1 class="hero-title">
+    Suas mãos merecem<br>
+    <em>ser admiradas.</em>
+  </h1>
+  <p class="hero-name">— Mariana Monteiro Alves —</p>
+  <p class="hero-sub">Alongamentos e esmaltações que elevam sua elegância no cotidiano, em Palmas - TO.</p>
+  <a href="#agendamento" class="btn-primary">Agende seu horário</a>
+  <div class="hero-scroll">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MODELOS DE ALONGAMENTO -->
+<section id="modelos">
+  <span class="section-label">✦ Formatos disponíveis</span>
+  <h2 class="section-title">Modelos de<br><em>Alongamento</em></h2>
+  <div class="divider"></div>
+
+  <div class="modelos-grid">
+    <div class="modelo-card">
+      <img src="3.jpeg.jpeg" alt="Modelo Quadrado" loading="lazy">
+      <div class="modelo-info">
+        <div class="modelo-name">Quadrado</div>
+        <p class="modelo-desc">Clássico e moderno ao mesmo tempo. Pontas retas e cantos levemente arredondados criam um visual sofisticado e duradouro.</p>
+        <span class="modelo-tag">Clássico</span>
+      </div>
+    </div>
+    <div class="modelo-card">
+      <img src="2.jpeg.jpeg" alt="Modelo Amendoado" loading="lazy">
+      <div class="modelo-info">
+        <div class="modelo-name">Amendoado</div>
+        <p class="modelo-desc">Formato oval que afina os dedos visualmente. Feminino, delicado e extremamente elegante para qualquer ocasião.</p>
+        <span class="modelo-tag">Feminino</span>
+      </div>
+    </div>
+    <div class="modelo-card">
+      <img src="bailarina.jpeg.jpeg" alt="Modelo Bailarina" loading="lazy">
+      <div class="modelo-info">
+        <div class="modelo-name">Bailarina</div>
+        <p class="modelo-desc">Inspirado na sapatilha de ballet. Formato que valoriza unhas longas com ponta reta e lados afunilados — pura arte nas mãos.</p>
+        <span class="modelo-tag">Tendência</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS E Valores -->
+<section id="servicos">
+  <span class="section-label">✦ Tabela de preços</span>
+  <h2 class="section-title">Serviços &amp;<br><em>Valores</em></h2>
+  <div class="divider"></div>
+
+  <div class="servicos-list">
+    <div class="servico-item">
+      <div class="servico-name">Alongamento de unha</div>
+      <div class="servico-prices">
+        <div class="preco-badge">
+          <span class="preco-label">Aplicação</span>
+          <span class="preco-valor">R$ 190</span>
+        </div>
+        <div class="preco-badge">
+          <span class="preco-label">Manutenção</span>
+          <span class="preco-valor">R$ 130</span>
+        </div>
+      </div>
+    </div>
+    <div class="servico-item">
+      <div class="servico-name">Banho de Gel</div>
+      <div class="servico-prices">
+        <div class="preco-badge">
+          <span class="preco-label">Valor</span>
+          <span class="preco-valor">R$ 115</span>
+        </div>
+      </div>
+    </div>
+    <div class="servico-item">
+      <div class="servico-name">Esmaltação em Gel</div>
+      <div class="servico-prices">
+        <div class="preco-badge">
+          <span class="preco-label">Valor</span>
+          <span class="preco-valor">R$ 100</span>
+        </div>
+      </div>
+    </div>
+    <div class="servico-item">
+      <div class="servico-name">Pedicure em Gel</div>
+      <div class="servico-prices">
+        <div class="preco-badge">
+          <span class="preco-label">Valor</span>
+          <span class="preco-valor">R$ 100</span>
+        </div>
+      </div>
+    </div>
+    <div class="servico-item">
+      <div class="servico-name">Combo Manicure + Pedicure</div>
+      <div class="servico-prices">
+        <div class="preco-badge">
+          <span class="preco-label">Aplicação</span>
+          <span class="preco-valor">R$ 245</span>
+        </div>
+        <div class="preco-badge">
+          <span class="preco-label">Manutenção</span>
+          <span class="preco-valor">R$ 195</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGRAS DO ESTÚDIO -->
+<section id="regras">
+  <span class="section-label">✦ Informações importantes</span>
+  <h2 class="section-title">Regras do<br><em>Estúdio</em></h2>
+  <div class="divider"></div>
+
+  <div class="regras-grid">
+    <div class="regra-card">
+      <div class="regra-icon">🕐</div>
+      <div>
+        <div class="regra-title">Horário de Funcionamento</div>
+        <p class="regra-text">Atendemos de <strong style="color:var(--gold-light)">segunda a sábado</strong> a partir das <strong style="color:var(--gold-light)">8h30</strong>. Agende com antecedência para garantir seu horário preferido.</p>
+      </div>
+    </div>
+    <div class="regra-card">
+      <div class="regra-icon">💰</div>
+      <div>
+        <div class="regra-title">Sinal de Confirmação</div>
+        <p class="regra-text">O agendamento exige pagamento de sinal. O valor é <strong style="color:var(--gold-light)">perdido caso o cancelamento não seja feito com pelo menos 2 dias de antecedência</strong>.</p>
+      </div>
+    </div>
+    <div class="regra-card">
+      <div class="regra-icon">⏱️</div>
+      <div>
+        <div class="regra-title">Tolerância de Atraso</div>
+        <p class="regra-text">A tolerância máxima é de <strong style="color:var(--gold-light)">15 minutos</strong>. Após esse tempo, o horário poderá ser cancelado e o sinal não será devolvido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUIDADOS PÓS-ALONGAMENTO -->
+<section id="cuidados">
+  <span class="section-label">✦ Durabilidade garantida</span>
+  <h2 class="section-title">Cuidados<br><em>Pós-Alongamento</em></h2>
+  <div class="divider"></div>
+
+  <ul class="cuidados-list">
+    <li><div class="check-icon">✓</div><span><strong>Não leve as unhas à boca.</strong> Roer ou morder compromete a estrutura da fibra de vidro.</span></li>
+    <li><div class="check-icon">✓</div><span><strong>Use luvas ao manusear produtos químicos</strong> (limpeza, tintura de cabelo, etc.).</span></li>
+    <li><div class="check-icon">✓</div><span><strong>Jamais use acetona</strong> sobre o alongamento. Ela dissolve o gel e destrói a estrutura.</span></li>
+    <li><div class="check-icon">✓</div><span><strong>Respeite o prazo de manutenção</strong> indicado — em geral a cada 3 semanas.</span></li>
+    <li><div class="check-icon">✓</div><span><strong>Não remova em casa.</strong> A remoção incorreta pode danificar sua unha natural.</span></li>
+    <li><div class="check-icon">✓</div><span><strong>Evite excesso de água</strong> nas primeiras 24h após a aplicação para melhor fixação.</span></li>
+  </ul>
+</section>
+
+<!-- LOCAL E PAGAMENTO -->
+<section id="local">
+  <span class="section-label">✦ Onde nos encontrar</span>
+  <h2 class="section-title">Local &amp;<br><em>Pagamento</em></h2>
+  <div class="divider"></div>
+
+  <div class="local-grid">
+    <div class="info-block">
+      <div class="info-block-title"><span class="icon">📍</span> Endereço</div>
+      <address>1503 Sul, Alameda 10<br>Palmas – TO</address>
+    </div>
+    <div class="info-block">
+      <div class="info-block-title"><span class="icon">💳</span> Pagamento</div>
+      <p>Aceitamos <strong>PIX</strong> e <strong>cartão</strong> (com taxa).</p>
+      <span class="pix-cnpj">CNPJ 62.024.555/0001-20</span>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section id="agendamento">
+  <span class="section-label">✦ Reserve seu momento</span>
+  <h2 class="section-title">Agendamento<br><em>&amp; Cadastro</em></h2>
+  <div class="divider"></div>
+
+  <div class="steps-indicator">
+    <div class="step-dot active" id="dot-1">1</div>
+    <div class="step-line" id="line-1"></div>
+    <div class="step-dot" id="dot-2">2</div>
+    <div class="step-line" id="line-2"></div>
+    <div class="step-dot" id="dot-3">3</div>
+    <div class="step-line" id="line-3"></div>
+    <div class="step-dot" id="dot-4">4</div>
+  </div>
+  <div class="steps-labels">
+    <span class="step-label-item active" id="lbl-1">Modelo</span>
+    <span class="step-label-item" id="lbl-2">Serviço</span>
+    <span class="step-label-item" id="lbl-3">Data</span>
+    <span class="step-label-item" id="lbl-4">Dados</span>
+  </div>
+
+  <!-- STEP 1: Selecionar Modelo -->
+  <div class="form-step active" id="step-1">
+    <p style="font-size:0.85rem;color:rgba(250,247,242,0.6);margin-bottom:20px;line-height:1.6;">Escolha o formato que deseja para suas unhas:</p>
+
+    <div class="modelo-select-grid">
+      <div class="modelo-select-card" data-modelo="Quadrado" onclick="selectModelo(this)">
+        <img src="3.jpeg.jpeg" alt="Quadrado">
+        <div class="modelo-select-label">Quadrado</div>
+      </div>
+      <div class="modelo-select-card" data-modelo="Amendoado" onclick="selectModelo(this)">
+        <img src="2.jpeg.jpeg" alt="Amendoado">
+        <div class="modelo-select-label">Amendoado</div>
+      </div>
+      <div class="modelo-select-card" data-modelo="Bailarina" onclick="selectModelo(this)">
+        <img src="bailarina.jpeg.jpeg" alt="Bailarina">
+        <div class="modelo-select-label">Bailarina</div>
+      </div>
+      <div class="modelo-select-card" data-modelo="Stileto" onclick="selectModelo(this)">
+        <img src="4.jpeg.jpeg" alt="Stileto">
+        <div class="modelo-select-label">Stileto</div>
+      </div>
+    </div>
+
+    <div class="step-btns">
+      <button class="btn-next" onclick="goStep(2)">Próximo →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Selecionar Serviço -->
+  <div class="form-step" id="step-2">
+    <div class="form-group">
+      <label class="form-label">Serviço desejado</label>
+      <select class="form-select" id="servico-select">
+        <option value="">Selecione um serviço...</option>
+        <option value="Alongamento – Aplicação (R$ 190)">Alongamento – Aplicação (R$ 190)</option>
+        <option value="Alongamento – Manutenção (R$ 130)">Alongamento – Manutenção (R$ 130)</option>
+        <option value="Banho de Gel (R$ 115)">Banho de Gel (R$ 115)</option>
+        <option value="Esmaltação em Gel (R$ 100)">Esmaltação em Gel (R$ 100)</option>
+        <option value="Pedicure em Gel (R$ 100)">Pedicure em Gel (R$ 100)</option>
+        <option value="Combo Manicure + Pedicure – Aplicação (R$ 245)">Combo – Aplicação (R$ 245)</option>
+        <option value="Combo Manicure + Pedicure – Manutenção (R$ 195)">Combo – Manutenção (R$ 195)</option>
+      </select>
+    </div>
+
+    <div class="step-btns">
+      <button class="btn-back" onclick="goStep(1)">← Voltar</button>
+      <button class="btn-next" onclick="goStep(3)">Próximo →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Calendário e horário -->
+  <div class="form-step" id="step-3">
+    <div class="calendar-wrapper">
+      <div class="cal-header">
+        <button class="cal-nav" id="prev-month" onclick="changeMonth(-1)">‹</button>
+        <span class="cal-month" id="cal-month-label"></span>
+        <button class="cal-nav" id="next-month" onclick="changeMonth(1)">›</button>
+      </div>
+      <div class="cal-weekdays">
+        <span class="cal-weekday">Dom</span>
+        <span class="cal-weekday">Seg</span>
+        <span class="cal-weekday">Ter</span>
+        <span class="cal-weekday">Qua</span>
+        <span class="cal-weekday">Qui</span>
+        <span class="cal-weekday">Sex</span>
+        <span class="cal-weekday">Sáb</span>
+      </div>
+      <div class="cal-days" id="cal-days"></div>
+    </div>
+
+    <div class="time-section" id="time-section" style="display:none;">
+      <div class="time-title">Horários disponíveis</div>
+      <div class="time-slots" id="time-slots"></div>
+    </div>
+
+    <div class="step-btns">
+      <button class="btn-back" onclick="goStep(2)">← Voltar</button>
+      <button class="btn-next" onclick="goStep(4)">Próximo →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Dados pessoais + confirmação -->
+  <div class="form-step" id="step-4">
+    <div class="form-group">
+      <label class="form-label">Nome completo</label>
+      <input type="text" class="form-input" id="nome" placeholder="Seu nome">
+    </div>
+    <div class="form-group">
+      <label class="form-label">WhatsApp</label>
+      <input type="tel" class="form-input" id="whatsapp" placeholder="(63) 9 0000-0000">
+    </div>
+
+    <div class="confirm-box" id="confirm-box">
+      <h3>Resumo do Agendamento</h3>
+      <div class="confirm-row">
+        <span>Modelo</span><span id="c-modelo">—</span>
+      </div>
+      <div class="confirm-row">
+        <span>Serviço</span><span id="c-servico">—</span>
+      </div>
+      <div class="confirm-row">
+        <span>Data</span><span id="c-data">—</span>
+      </div>
+      <div class="confirm-row">
+        <span>Horário</span><span id="c-horario">—</span>
+      </div>
+    </div>
+
+    <div class="sinal-note">
+      ⚠️ Ao confirmar, você será contatada via WhatsApp com as instruções de pagamento do <strong>sinal de confirmação</strong>. Lembre-se: cancelamentos devem ser feitos com <strong>2 dias de antecedência</strong>.
+    </div>
+
+    <div class="step-btns">
+      <button class="btn-back" onclick="goStep(3)">← Voltar</button>
+      <button class="btn-next" onclick="submitAgendamento()">Confirmar ✦</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">✦</div>
+    <div class="success-title">Agendamento<br><em>Solicitado!</em></div>
+    <p class="success-sub">Em breve você receberá uma mensagem no WhatsApp com os próximos passos e o link para pagamento do sinal. Obrigada pela confiança! 💛</p>
+    <div style="margin-top:28px;">
+      <a href="https://www.instagram.com/marimanails?igsh=bzFvb2wxb2Q0azE5&utm_source=qr" target="_blank" class="btn-primary">Ver nosso Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand"><em>Mariana</em> Monteiro Alves</div>
+  <p class="footer-sub">Studio de Design de Unhas · Palmas, TO</p>
+
+  <div class="gold-line"><span class="gold-line-symbol">✦</span></div>
+
+  <a href="https://www.instagram.com/marimanails?igsh=bzFvb2wxb2Q0azE5&utm_source=qr" target="_blank" class="instagram-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+    @marimanails no Instagram
+  </a>
+
+  <p class="footer-copy">© 2025 Mariana Monteiro Alves · Studio de Design de Unhas · Todos os direitos reservados</p>
+</footer>
+
+<script>
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+const state = {
+  modelo: null,
+  servico: null,
+  date: null,
+  horario: null,
+  currentStep: 1,
+  calYear: new Date().getFullYear(),
+  calMonth: new Date().getMonth()
+};
+
+const bookedSlots = {
+  [formatDate(new Date())]: ['09:00', '10:00', '14:00'],
+};
+
+const allSlots = [
+  '08:30','09:00','09:30','10:00','10:30','11:00',
+  '13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30'
+];
+
+function formatDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function formatDateBR(str) {
+  const [y,m,d] = str.split('-');
+  const days = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  const dt = new Date(y, parseInt(m)-1, parseInt(d));
+  return `${days[dt.getDay()]}, ${d}/${m}/${y}`;
+}
+
+// ─────────────────────────────────────────────
+// STEP NAVIGATION
+// ─────────────────────────────────────────────
+function goStep(n) {
+  if (n > state.currentStep) {
+    if (state.currentStep === 1 && !state.modelo) {
+      alert('Por favor, selecione um modelo de alongamento.');
+      return;
+    }
+    if (state.currentStep === 2) {
+      const sel = document.getElementById('servico-select').value;
+      if (!sel) { alert('Por favor, selecione um serviço.'); return; }
+      state.servico = sel;
+    }
+    if (state.currentStep === 3) {
+      if (!state.date) { alert('Por favor, selecione uma data.'); return; }
+      if (!state.horario) { alert('Por favor, selecione um horário.'); return; }
+    }
+  }
+
+  document.getElementById(`step-${state.currentStep}`).classList.remove('active');
+  state.currentStep = n;
+  document.getElementById(`step-${n}`).classList.add('active');
+  updateStepUI();
+
+  if (n === 4) updateConfirmBox();
+  window.scrollTo({ top: document.getElementById('agendamento').offsetTop - 70, behavior: 'smooth' });
+}
+
+function updateStepUI() {
+  for (let i = 1; i <= 4; i++) {
+    const dot = document.getElementById(`dot-${i}`);
+    const lbl = document.getElementById(`lbl-${i}`);
+    dot.classList.remove('active','done');
+    lbl.classList.remove('active');
+    if (i < state.currentStep) { dot.classList.add('done'); dot.textContent = '✓'; }
+    else if (i === state.currentStep) { dot.classList.add('active'); dot.textContent = i; lbl.classList.add('active'); }
+    else { dot.textContent = i; }
+    if (i < 4) {
+      document.getElementById(`line-${i}`).classList.toggle('done', i < state.currentStep);
+    }
+  }
+}
+
+// ─────────────────────────────────────────────
+// MODELO SELECTION
+// ─────────────────────────────────────────────
+function selectModelo(el) {
+  document.querySelectorAll('.modelo-select-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.modelo = el.dataset.modelo;
+}
+
+// ─────────────────────────────────────────────
+// CALENDAR
+// ─────────────────────────────────────────────
+const monthNames = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+function renderCalendar() {
+  const { calYear: y, calMonth: m } = state;
+  document.getElementById('cal-month-label').textContent = `${monthNames[m]} ${y}`;
+
+  const firstDay = new Date(y, m, 1).getDay();
+  const daysInMonth = new Date(y, m+1, 0).getDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  let html = '';
+  for (let i = 0; i < firstDay; i++) {
+    html += `<div class="cal-day empty"></div>`;
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dt = new Date(y, m, d);
+    const ds = formatDate(dt);
+    const isSunday = dt.getDay() === 0;
+    const isPast = dt < today;
+    const isToday = dt.getTime() === today.getTime();
+    const isSelected = state.date === ds;
+
+    let classes = 'cal-day';
+    if (isSunday || isPast) classes += ' disabled';
+    if (isToday) classes += ' today';
+    if (isSelected) classes += ' selected';
+
+    const clickable = !isSunday && !isPast;
+    html += `<div class="${classes}" ${clickable ? `onclick="selectDate('${ds}')"` : ''}>${d}</div>`;
+  }
+
+  document.getElementById('cal-days').innerHTML = html;
+}
+
+function changeMonth(dir) {
+  state.calMonth += dir;
+  if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+  if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+  renderCalendar();
+}
+
+function selectDate(ds) {
+  state.date = ds;
+  state.horario = null;
+  renderCalendar();
+  renderTimeSlots(ds);
+  document.getElementById('time-section').style.display = 'block';
+}
+
+function renderTimeSlots(ds) {
+  const booked = bookedSlots[ds] || [];
+  let html = '';
+  allSlots.forEach(t => {
+    const isBooked = booked.includes(t);
+    const isSelected = state.horario === t;
+    let cls = 'time-slot';
+    if (isBooked) cls += ' booked';
+    if (isSelected) cls += ' selected';
+    const onclick = isBooked ? '' : `onclick="selectSlot('${t}')"`;
+    html += `<div class="${cls}" ${onclick}>${t}</div>`;
+  });
+  document.getElementById('time-slots').innerHTML = html;
+}
+
+function selectSlot(t) {
+  state.horario = t;
+  renderTimeSlots(state.date);
+}
+
+// ─────────────────────────────────────────────
+// CONFIRM BOX
+// ─────────────────────────────────────────────
+function updateConfirmBox() {
+  document.getElementById('c-modelo').textContent = state.modelo || '—';
+  document.getElementById('c-servico').textContent = state.servico || '—';
+  document.getElementById('c-data').textContent = state.date ? formatDateBR(state.date) : '—';
+  document.getElementById('c-horario').textContent = state.horario || '—';
+}
+
+// ─────────────────────────────────────────────
+// SUBMIT — ÚNICA FUNÇÃO MODIFICADA
+// ─────────────────────────────────────────────
+
+// ✏️ ALTERE AQUI o número de destino (somente dígitos, com DDI):
+const WHATSAPP_DESTINO = '556392911716'; // (63) 99999-9999
+
+function submitAgendamento() {
+  const nome     = document.getElementById('nome').value.trim();
+  const whatsapp = document.getElementById('whatsapp').value.trim();
+
+  if (!nome)     { alert('Por favor, informe seu nome.');      return; }
+  if (!whatsapp) { alert('Por favor, informe seu WhatsApp.'); return; }
+
+  // Monta a mensagem formatada para o WhatsApp
+  const dataBR  = state.date ? formatDateBR(state.date) : '—';
+  const msg = [
+    '✦ *Novo Agendamento — Mariana Monteiro Alves* ✦',
+    '',
+    '👤 *Nome:* ' + nome,
+    '📱 *WhatsApp da cliente:* ' + whatsapp,
+    '💅 *Formato de unha (Modelo):* ' + (state.modelo  || '—'),
+    '🛎️ *Serviço:* '               + (state.servico || '—'),
+    '📅 *Data:* '                   + dataBR,
+    '🕐 *Horário:* '                + (state.horario || '—'),
+    '',
+    '_Agendamento solicitado pelo site._'
+  ].join('%0A');
+
+  const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_DESTINO}&text=${msg}`;
+
+  // Abre o WhatsApp em nova aba
+  window.open(url, '_blank');
+
+  // Esconde o formulário e exibe a tela de sucesso
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById(`step-${i}`).style.display = 'none';
+  }
+  document.querySelector('.steps-indicator').style.display = 'none';
+  document.querySelector('.steps-labels').style.display   = 'none';
+  document.getElementById('success-screen').style.display = 'block';
+
+  window.scrollTo({ top: document.getElementById('agendamento').offsetTop - 70, behavior: 'smooth' });
+}
+
+// ─────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────
+renderCalendar();
+</script>
+</body>
+</html>
